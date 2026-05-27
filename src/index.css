@@ -1,0 +1,621 @@
+/* Import Google Fonts for high-end typography */
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap");
+
+:root {
+  --bg-dark: #0a0908;
+  --bg-card: #12100e;
+  --accent-gold: #e5c158;
+  --accent-gold-glow: rgba(229, 193, 88, 0.15);
+  --text-cream: #f7f4ef;
+  --text-muted: #9e9589;
+  --glass: rgba(18, 16, 14, 0.8);
+  --border: rgba(229, 193, 88, 0.08);
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+}
+
+/* Global Reset & Smooth Scroll */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-cream);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+/* Base Layout Container */
+.veloura-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* --- 1. PREMIUM FLOATING NAVBAR --- */
+.nav-blur {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: var(--glass);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-b: 1px solid var(--border);
+  padding: 20px 0;
+  transition: all 0.3s ease;
+}
+
+.nav-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand-title {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  letter-spacing: 6px;
+  color: var(--text-cream);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.brand-sub {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  color: var(--accent-gold);
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.nav-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--accent-gold);
+}
+
+/* --- 2. KINEMATIC HERO SECTION --- */
+.hero-section {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(
+      to bottom,
+      rgba(10, 9, 8, 0.4) 0%,
+      rgba(10, 9, 8, 0.95) 100%
+    ),
+    url("https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=1920&q=80");
+  background-size: cover;
+  background-position: center;
+  padding-top: 80px;
+}
+
+.hero-content {
+  max-width: 720px;
+  animation: fadeIn 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-subtitle {
+  color: var(--accent-gold);
+  text-transform: uppercase;
+  letter-spacing: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 16px;
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: 68px;
+  font-weight: 400;
+  line-height: 1.1;
+  margin-bottom: 24px;
+  letter-spacing: -1px;
+}
+
+.gold-gradient-text {
+  color: var(--accent-gold);
+  font-style: italic;
+  font-family: var(--font-serif);
+}
+
+/* Premium Interactive Buttons */
+.btn-gold {
+  background: var(--accent-gold);
+  color: #0a0908;
+  border: none;
+  padding: 16px 36px;
+  border-radius: 4px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: 11px;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(229, 193, 88, 0.2);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-gold:hover {
+  background: #f1d47e;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(229, 193, 88, 0.35);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text-cream);
+  border: 1px solid rgba(247, 244, 239, 0.2);
+  padding: 16px 36px;
+  border-radius: 4px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: 11px;
+  cursor: pointer;
+  margin-left: 16px;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-outline:hover {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+  transform: translateY(-2px);
+}
+
+/* --- 3. CURATED MENU SECTION --- */
+.section-padding {
+  padding: 120px 0;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.section-header h2 {
+  font-family: var(--font-serif);
+  font-size: 48px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  margin-top: 8px;
+}
+
+/* Premium Category Filter Pills */
+.category-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 56px;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 12px 28px;
+  border-radius: 0;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.tab-btn.active,
+.tab-btn:hover {
+  color: var(--accent-gold);
+  border-color: var(--accent-gold);
+  background: var(--accent-gold-glow);
+}
+
+/* Fixed Luxury Layout Grid System */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 40px;
+}
+
+.menu-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.menu-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(229, 193, 88, 0.3);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.card-img-wrap {
+  position: relative;
+  height: 260px;
+  overflow: hidden;
+}
+
+.card-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.menu-card:hover .card-img-wrap img {
+  transform: scale(1.05);
+}
+
+.card-price {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: rgba(10, 9, 8, 0.85);
+  backdrop-filter: blur(8px);
+  padding: 8px 16px;
+  color: var(--accent-gold);
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 600;
+  border: 1px solid rgba(229, 193, 88, 0.2);
+}
+
+.card-body {
+  padding: 32px;
+}
+
+.card-body h3 {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 400;
+  margin-bottom: 12px;
+  letter-spacing: 0.5px;
+}
+
+.card-body p {
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 28px;
+  font-weight: 300;
+  height: 48px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* --- 4. GLASSMORPHISM SLIDING CART DRAWER --- */
+.cart-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  z-index: 199;
+  animation: fadeIn 0.4s ease;
+}
+
+.cart-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  max-width: 460px;
+  background: rgba(15, 14, 12, 0.95);
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  border-l: 1px solid var(--border);
+  z-index: 200;
+  padding: 40px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: -20px 0 60px rgba(0, 0, 0, 0.6);
+  animation: slideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* --- 5. ULTRA-PREMIUM SIGNATURE FOOTER --- */
+.veloura-footer {
+  background: #060505;
+  border-top: 1px solid var(--border);
+  padding: 80px 0 40px 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 48px;
+  margin-bottom: 64px;
+}
+
+.footer-heading {
+  color: var(--accent-gold);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 24px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.veloura-footer p {
+  line-height: 1.8;
+  font-weight: 300;
+  margin-bottom: 12px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Smooth Interactive Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+/* --- 6. ADVANCED INTERACTIVE MODAL COMPONENT --- */
+.modal-center {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #12100e;
+  border: 1px solid var(--accent-gold);
+  padding: 40px;
+  width: 90%;
+  max-width: 500px;
+  z-index: 250;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.luxury-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 14px 16px;
+  color: var(--text-cream);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.luxury-input:focus {
+  border-color: var(--accent-gold);
+  background: rgba(229, 193, 88, 0.03);
+}
+
+/* Fix option element styling context for dark browsers */
+select.luxury-input option {
+  background: #12100e;
+  color: var(--text-cream);
+}
+/* Styling the native calendar dropdown icon and picker panel */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(80%) sepia(50%) saturate(400%) hue-rotate(5deg);
+  cursor: pointer;
+  padding: 4px;
+}
+
+/* Ensure the calendar interface scales beautifully across mobile viewports */
+input[type="date"] {
+  position: relative;
+  font-family: var(--font-sans);
+}
+
+/* Style disabled states inside the calendar dropdown if supported by the browser */
+input[type="date"]:invalid {
+  color: rgba(255, 255, 255, 0.2);
+}
+/* --- 7. LUXURY PROFILE USER DASHBOARD GRID --- */
+.account-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.account-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.account-card-header {
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 24px;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  letter-spacing: 1px;
+  color: var(--accent-gold);
+}
+
+/* Responsive collapse for split account dashboard screens */
+@media (max-width: 900px) {
+  .account-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+/* --- 8. PREMIUM RESPONSIVE MOBILE ARCHITECTURE ENGINE --- */
+@media (max-width: 768px) {
+  /* Restructure Base Container Spacing */
+  .veloura-container {
+    padding: 0 20px;
+  }
+
+  /* 1. Mobile Navbar Realignment */
+  .nav-blur {
+    padding: 14px 0;
+  }
+
+  .nav-flex {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .brand-title {
+    font-size: 22px;
+    letter-spacing: 4px;
+  }
+
+  .brand-sub {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  .nav-links {
+    gap: 16px;
+    justify-content: center;
+    width: 100%;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 10px;
+  }
+
+  .nav-links a,
+  .nav-links span {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  /* 2. Responsive Hero Typography Scales */
+  .hero-section {
+    height: auto;
+    min-height: 90vh;
+    padding-top: 140px;
+    padding-bottom: 60px;
+    text-align: center;
+  }
+
+  .hero-title {
+    font-size: 40px; /* Scaled down perfectly so it never clips off mobile screens */
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+
+  .btn-gold,
+  .btn-outline {
+    width: 100%; /* Stack buttons comfortably for easy thumb-tapping */
+    margin-left: 0 !important;
+    margin-bottom: 12px;
+    padding: 14px 24px;
+  }
+
+  /* 3. Section Headers & Dynamic Tab Pills */
+  .section-padding {
+    padding: 64px 0; /* Tighter padding for scrolling comfort */
+  }
+
+  .section-header h2 {
+    font-size: 32px;
+  }
+
+  .category-tabs {
+    gap: 8px;
+    margin-bottom: 36px;
+    justify-content: flex-start; /* Enables horizontal swipe feel on mobile devices */
+    overflow-x: auto;
+    padding-bottom: 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tab-btn {
+    padding: 8px 18px;
+    font-size: 10px;
+    white-space: nowrap; /* Prevents text from breaking awkwardly inside the buttons */
+  }
+
+  /* 4. Strict Square Card Grid Controls */
+  .menu-grid {
+    grid-template-columns: 1fr; /* Drop to a single focused card layout column */
+    gap: 24px;
+  }
+
+  .menu-card {
+    max-width: 100%;
+  }
+
+  .card-img-wrap {
+    height: 220px; /* Optimized viewing height for handheld frames */
+  }
+
+  /* 5. Fluid Full-Screen Mobile Drawer overlays */
+  .cart-drawer {
+    width: 100%;
+    max-width: 100%;
+    padding: 24px;
+  }
+
+  /* 6. Centered Popups For Touch Devices */
+  .modal-center {
+    width: 92%;
+    padding: 24px;
+  }
+
+  .modal-center h3 {
+    font-size: 22px !important;
+  }
+
+  /* 7. Footer Stacking */
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    text-align: center;
+  }
+}
